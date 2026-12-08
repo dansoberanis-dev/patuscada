@@ -155,5 +155,44 @@
       </div>
     </div>
 
-  </body>
+  
+<script>
+(function() {
+  // Ler dados da reserva do sessionStorage
+  const nome = sessionStorage.getItem('reserva_nome');
+  const telefone = sessionStorage.getItem('reserva_telefone');
+  const data = sessionStorage.getItem('reserva_data');
+  const pessoas = sessionStorage.getItem('reserva_pessoas');
+  
+  // Se temos dados, montar mensagem personalizada
+  if (nome && telefone && data && pessoas) {
+    // Formatar data para DD/MM/AAAA
+    const dataFormatada = new Date(data + 'T00:00:00').toLocaleDateString('pt-BR');
+    
+    // Montar mensagem
+    const mensagem = `Olá! Quero fazer uma reserva:\n\n` +
+                     `*Nome:* ${nome}\n` +
+                     `*Telefone:* ${telefone}\n` +
+                     `*Data:* ${dataFormatada}\n` +
+                     `*Pessoas:* ${pessoas}\n\n` +
+                     `Aguardo confirmação. Obrigado!`;
+    
+    // Codificar para URL
+    const mensagemCodificada = encodeURIComponent(mensagem);
+    
+    // Atualizar link do botão
+    const btnWhatsApp = document.querySelector('a.btn-wa');
+    if (btnWhatsApp) {
+      btnWhatsApp.href = `https://wa.me/5541984542307?text=${mensagemCodificada}`;
+    }
+    
+    // Limpar sessionStorage
+    sessionStorage.removeItem('reserva_nome');
+    sessionStorage.removeItem('reserva_telefone');
+    sessionStorage.removeItem('reserva_data');
+    sessionStorage.removeItem('reserva_pessoas');
+  }
+})();
+</script>
+</body>
 </html>
