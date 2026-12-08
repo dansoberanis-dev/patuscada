@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial - Patuscada Bar e Cultura</title>
+<style>
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #121114;
+  --paper: #fff8e7;
+  --paper-2: #fff3d6;
+  --gold: #f2c70c;
+  --red: #e8183c;
+  --wa: #25d366;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 11pt;
+}
+
+.page {
+  max-width: 21cm;
+  margin: 0 auto;
+  background: white;
+  padding: 2cm;
+  box-shadow: 0 0 40px rgba(0,0,0,0.1);
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .page {
+    box-shadow: none;
+    padding: 0;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding-bottom: 30px;
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 40px;
+}
+
+.logo {
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.title {
+  font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: 28pt;
+  letter-spacing: -0.02em;
+  margin: 20px 0 10px;
+  line-height: 1.02;
+}
+
+.subtitle {
+  font-size: 13pt;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.mosaic-strip {
+  height: 10px;
+  background: repeating-linear-gradient(90deg, 
+    var(--red) 0 64px, 
+    #f46016 64px 128px, 
+    #f2d618 128px 192px, 
+    #2bb656 192px 256px, 
+    #0e98de 256px 320px, 
+    #8a309e 320px 384px, 
+    #cc3e98 384px 448px);
+  margin: 20px 0;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 35px;
+}
+
+.section-title {
+  font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: 16pt;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 12px;
+  color: var(--red);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 34px;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, 
+    var(--red) 0 8px, 
+    #f46016 8px 16px, 
+    #f2d618 16px 24px, 
+    #2bb656 24px 32px);
+  border-radius: 3px;
+}
+
+/* Content */
+p {
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--ink);
+}
+
+/* Pricing Table */
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pricing-table th {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  padding: 15px;
+  font-family: "Arial Black", sans-serif;
+  text-transform: uppercase;
+  font-size: 11pt;
+}
+
+.pricing-table td {
+  padding: 15px;
+  border-top: 2px solid var(--paper-2);
+}
+
+.pricing-table tr:nth-child(even) {
+  background: var(--paper-2);
+}
+
+.price {
+  font-family: "Arial Black", sans-serif;
+  font-size: 14pt;
+  color: var(--red);
+}
+
+/* Highlight Box */
+.highlight-box {
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.highlight-box h3 {
+  font-family: "Arial Black", sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-size: 14pt;
+}
+
+/* Footer */
+.footer {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 3px solid var(--ink);
+  text-align: center;
+  font-size: 10pt;
+  color: #666;
+}
+
+.contact-info {
+  margin: 20px 0;
+  font-size: 11pt;
+}
+
+.date {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Signature */
+.signature {
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.signature-line {
+  flex: 1;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 2px solid var(--ink);
+  font-size: 10pt;
+}
+
+@media print {
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <img src="assets/images/logo/patuscada-logo-color.png" alt="Patuscada" class="logo">
+    <div class="mosaic-strip"></div>
+    <h1 class="title">Proposta Comercial</h1>
+    <p class="subtitle">Desenvolvimento de Site Institucional</p>
+    <p class="date">Curitiba, 08 de dezembro de 2026</p>
+  </div>
+
+  <!-- Apresentação -->
+  <div class="section">
+    <div class="section-kicker">Apresentação</div>
+    <h2 class="section-title">Sobre a Proposta</h2>
+    <p>
+      Prezado Pedro,
+    </p>
+    <p>
+      Temos o prazer de apresentar esta proposta para o desenvolvimento do site institucional do <strong>Patuscada Bar e Cultura</strong>, um espaço que celebra a cultura popular, a música ao vivo e a gastronomia de boteco no coração de Curitiba.
+    </p>
+    <p>
+      Esta proposta contempla a criação de um site moderno, responsivo e otimizado para conversão, com foco em reservas de mesa e divulgação da agenda de eventos.
+    </p>
+  </div>
+
+  <!-- Escopo do Projeto -->
+  <div class="section">
+    <div class="section-kicker">Escopo</div>
+    <h2 class="section-title">O que está incluído</h2>
+    
+    <h3 style="margin-top: 20px; margin-bottom: 10px; font-size: 12pt;">Estrutura do Site</h3>
+    <ul>
+      <li><strong>Hero Section:</strong> Vídeo de destaque com versão desktop e mobile, CTAs de reserva</li>
+      <li><strong>Sobre o Patuscada:</strong> História do bar, ambiente e diferenciais</li>
+      <li><strong>Cardápio:</strong> Importação dos dados do cardápio da plataforma CLUVI (pendente)</li>
+      <li><strong>Galeria de Fotos:</strong> Grid responsivo com lightbox</li>
+      <li><strong>Agenda de Eventos:</strong> Próximas atrações e shows</li>
+      <li><strong>Contato e Localização:</strong> Endereço, mapa, horário de funcionamento</li>
+      <li><strong>Footer:</strong> Links legais, redes sociais</li>
+    </ul>
+
+    <h3 style="margin-top: 20px; margin-bottom: 10px; font-size: 12pt;">Funcionalidades</h3>
+    <ul>
+      <li>Design 100% responsivo (mobile, tablet, desktop)</li>
+      <li>Menu mobile com navegação intuitiva</li>
+      <li>Integração com WhatsApp para reservas</li>
+      <li>Otimização de performance (Core Web Vitals)</li>
+      <li>SEO básico configurado</li>
+      <li>Cadastro no Google Search Console</li>
+      <li>Integração com Google Analytics</li>
+      <li>Páginas legais: Termos de Uso e Política de Privacidade (LGPD)</li>
+    </ul>
+  </div>
+
+  <!-- Pendências -->
+  <div class="section">
+    <div class="section-kicker">Pendências</div>
+    <h2 class="section-title">Informações necessárias</h2>
+    
+    <div class="highlight-box">
+      <h3>⚠️ Para conclusão do projeto:</h3>
+      <ul style="margin-top: 10px;">
+        <li><strong>Número de WhatsApp:</strong> O contratante deve informar qual número atenderá as reservas (atualmente o site usa um número temporário)</li>
+        <li><strong>Importação do Cardápio:</strong> Importação dos dados do cardápio da plataforma CLUVI pendente</li>
+        <li><strong>Revisão Final:</strong> Após inclusão das informações acima, o contratante deve revisar e dar o "de acordo" para publicação</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>Importante:</strong> A estrutura do site já está pronta e funcional. Após a inclusão do número de WhatsApp correto e importação do cardápio, o site estará pronto para publicação mediante aprovação do contratante.
+    </p>
+  </div>
+</div>
+
+<div class="page page-break">
+  <!-- Investimento -->
+  <div class="section">
+    <div class="section-kicker">Investimento</div>
+    <h2 class="section-title">Valores e condições</h2>
+
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th style="width: 60%;">Descrição</th>
+          <th style="width: 40%;">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Desenvolvimento do Site</strong><br>
+            <small>Criação, design, programação, testes e publicação</small>
+          </td>
+          <td class="price">R$ 2.500,00</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Forma de Pagamento</strong><br>
+            <small>50% no ato da contratação + 50% na entrega</small>
+          </td>
+          <td>
+            <strong>1ª parcela:</strong> R$ 1.250,00<br>
+            <strong>2ª parcela:</strong> R$ 1.250,00
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Hospedagem e Manutenção Mensal</strong><br>
+            <small>Serviço de hospedagem + atualizações simples (textos, fotos, cardápio)</small>
+          </td>
+          <td class="price">R$ 100,00/mês</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top: 20px; font-size: 10pt; color: #666;">
+      <strong>Observação:</strong> Alterações maiores como criação de novas seções, funcionalidades adicionais ou redesigns significativos serão orçadas separadamente conforme complexidade.
+    </p>
+  </div>
+
+  <!-- Serviços Adicionais -->
+  <div class="section">
+    <div class="section-kicker">Opcional</div>
+    <h2 class="section-title">Serviços adicionais</h2>
+
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Serviço</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Gerenciamento do Google Meu Negócio</strong><br>
+            <small>Atualização de informações, resposta a avaliações, otimização do perfil</small>
+          </td>
+          <td class="price">R$ 300,00/mês</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Domínio -->
+  <div class="section">
+    <div class="section-kicker">Domínio</div>
+    <h2 class="section-title">Registro de domínio</h2>
+    
+    <p>
+      Recomendamos o registro do domínio através do <strong>registro.br</strong>, órgão oficial brasileiro para registro de domínios .com.br.
+    </p>
+    
+    <p>
+      <strong>Sugestões de domínio:</strong>
+    </p>
+    <ul>
+      <li>patuscadabar.com.br</li>
+      <li>opatuscada.com.br</li>
+    </ul>
+
+    <p style="margin-top: 15px; font-size: 10pt; color: #666;">
+      <strong>Custo estimado:</strong> R$ 40,00/ano (pagamento direto ao registro.br)<br>
+      <strong>Nota:</strong> O registro deve ser feito em nome do contratante (CNPJ do Patuscada)
+    </p>
+  </div>
+
+  <!-- Prazo -->
+  <div class="section">
+    <div class="section-kicker">Prazo</div>
+    <h2 class="section-title">Cronograma de entrega</h2>
+    
+    <p>
+      O site será entregue <strong>imediatamente após</strong>:
+    </p>
+    <ol style="margin-left: 20px; margin-top: 10px;">
+      <li>Recebimento do número de WhatsApp correto</li>
+      <li>Importação do cardápio do CLUVI</li>
+      <li>Revisão final e "de acordo" do contratante</li>
+      <li>Compra e configuração do domínio (registro.br)</li>
+    </ol>
+
+    <p style="margin-top: 15px;">
+      Como a estrutura já está pronta, a entrega pode ocorrer em <strong>até 72 horas</strong> após o recebimento das informações pendentes.
+    </p>
+  </div>
+
+  <!-- Manutenção -->
+  <div class="section">
+    <div class="section-kicker">Manutenção</div>
+    <h2 class="section-title">O que está incluso na mensalidade</h2>
+    
+    <p>
+      A mensalidade de <strong>R$ 100,00</strong> contempla:
+    </p>
+    <ul>
+      <li>Hospedagem do site</li>
+      <li>Certificado SSL (HTTPS)</li>
+      <li>Backup automático</li>
+      <li>Atualizações de textos</li>
+      <li>Troca de fotos</li>
+      <li>Atualização de itens do cardápio</li>
+      <li>Suporte técnico para problemas</li>
+    </ul>
+
+    <p style="margin-top: 15px; font-size: 10pt; color: #666;">
+      <strong>Não incluso:</strong> Criação de novas seções, redesigns, novas funcionalidades ou alterações estruturais significativas (orçamento à parte).
+    </p>
+  </div>
+</div>
+
+<div class="page">
+  <!-- Aceite -->
+  <div class="section">
+    <div class="section-kicker">Aceite</div>
+    <h2 class="section-title">Termos e condições</h2>
+    
+    <p>
+      Ao aprovar esta proposta, o contratante concorda com:
+    </p>
+    <ul>
+      <li>Pagamento de 50% no ato da contratação e 50% na entrega do site</li>
+      <li>Pagamento mensal de R$ 100,00 referente a hospedagem e manutenção</li>
+      <li>Fornecimento das informações necessárias (número de WhatsApp, acesso ao CLUVI)</li>
+      <li>Revisão e aprovação final antes da publicação</li>
+    </ul>
+
+    <p style="margin-top: 20px;">
+      Esta proposta tem validade de <strong>15 dias</strong> a partir da data de emissão.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="mosaic-strip"></div>
+    
+    <div class="contact-info">
+      <p><strong>Desenvolvido por:</strong> Daniel Soberanis</p>
+      <p><strong>Qualificação:</strong> Pessoa Física — Prestador de Serviços e Consultoria em Webdesign</p>
+      <p><strong>Data:</strong> 08 de dezembro de 2026</p>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 9.5pt; color: #555;">
+      <strong>Documentação fiscal:</strong> Após a confirmação de cada pagamento, será emitido recibo de prestação de serviços como comprovante.
+    </p>
+
+    <p style="margin-top: 20px; font-size: 9pt;">
+      Esta proposta é confidencial e destinada exclusivamente ao Patuscada Bar e Cultura LTDA.
+    </p>
+  </div>
+
+  <!-- Signature -->
+  <div class="signature">
+    <div class="signature-line">
+      <strong>Contratante</strong><br>
+      Patuscada Bar e Cultura LTDA<br>
+      <small>Data: ___/___/_______</small>
+    </div>
+    <div class="signature-line">
+      <strong>Desenvolvedor</strong><br>
+      Daniel Soberanis<br>
+      <small>Data: 08/12/2026</small>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
